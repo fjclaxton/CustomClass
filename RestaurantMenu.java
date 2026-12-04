@@ -10,6 +10,15 @@ public class RestaurantMenu {
    private ArrayList<RestaurantMenuItem> desserts;
    
    //constructors
+   public RestaurantMenu() {
+      name = "burger restaurant";
+      description = "sells cheap burgers";
+      
+      starters = new ArrayList<RestaurantMenuItem>();
+      entrees = new ArrayList<RestaurantMenuItem>();
+      desserts = new ArrayList<RestaurantMenuItem>();
+
+   }
    
    public RestaurantMenu(String name, String description) {
       this.name = name;
@@ -19,7 +28,15 @@ public class RestaurantMenu {
       this.entrees = new ArrayList<RestaurantMenuItem>();
       this.desserts = new ArrayList<RestaurantMenuItem>();
    }
-
+   
+   public RestaurantMenu(String name, String description, ArrayList<RestaurantMenuItem> starters, ArrayList<RestaurantMenuItem> entrees, ArrayList<RestaurantMenuItem> desserts){
+      this.name = name;
+      this.description = description;
+      
+      this.starters = starters;
+      this.entrees = entrees;
+      this.desserts = desserts;
+   }
    public void addItem(String name, String type, ArrayList<String> ingredients, int price) {
       RestaurantMenuItem newItem = new RestaurantMenuItem(name, ingredients, price);
       if (type == "starter"){
@@ -31,5 +48,10 @@ public class RestaurantMenu {
       } else {
          entrees.add(newItem);
       }
+   }
+   
+   @Override
+   public String toString(){
+      return "Restaurant name: " + name + "\nRestaurant description: " + description + "\nitems: " + starters + " "+entrees+" "+desserts+".";
    }
 }

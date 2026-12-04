@@ -77,4 +77,9 @@ public class RestaurantMenuItem {
       course = newCourse;
    }
    
+   @Override
+   public String toString() {
+      return "Menu item: "+name;
+   }
+   
 }
